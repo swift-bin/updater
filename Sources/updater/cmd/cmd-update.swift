@@ -21,8 +21,8 @@ struct Updater: AsyncParsableCommand {
     @Option(name: [.short, .long], help: "Path to your JSON config")
     var config: String?
 
-    @Flag(help: "Avoid resets on hard head repos (on by default to ensure updates roll out)")
-    var safe: Bool = false
+    @Flag(help: "Reset every repository to its upstream, discarding local commits and uncommitted changes. Without it, a dirty or diverged repository is skipped.")
+    var discardLocalChanges: Bool = false
 
     func run() async throws {
         // let url = URL(fileURLWithPath: config).resolvingSymlinksInPath()
@@ -38,7 +38,7 @@ struct Updater: AsyncParsableCommand {
             objects = Self.embeddedObjects
         }
 
-        try await ObjectRenewer.update(objects: objects, safe: safe)
+        try await ObjectRenewer.update(objects: objects, discardLocalChanges: discardLocalChanges)
     }
 }
 
